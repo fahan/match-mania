@@ -1,111 +1,130 @@
-# Match-Mania
+# 🎮 Match Mania - Match-3 Puzzle Game
 
-Match-Mania is a casual match-3 puzzle game inspired by popular titles like Candy Crush. Players swap adjacent pieces to form lines of three or more matching tiles, clear the board, and complete level objectives within move or time limits. The project is intended as a fun, extendable template for building mobile or web match-3 games.
+Game puzzle Match-3 berbasis web dengan gameplay yang adiktif dan menarik!
 
-## Table of Contents
+## 🌟 Fitur
 
-- [About](#about)
-- [Key Features](#key-features)
-- [Gameplay](#gameplay)
-- [Controls](#controls)
-- [Progression & Scoring](#progression--scoring)
-- [Installation & Running](#installation--running)
-- [Development](#development)
-- [Assets & License](#assets--license)
-- [Contributing](#contributing)
-- [Roadmap](#roadmap)
+### Core Gameplay
+- Grid 8x8 dengan mekanik match-3
+- Sistem combo dan item spesial (bom, garis, pelangi)
+- Level system dengan berbagai target
+- Sistem langkah dan skor
+- Animasi smooth dan efek visual
 
-## About
+### Progression & Reward
+- 20+ level dengan kesulitan bertingkat
+- Sistem rating bintang (1-3 bintang)
+- Daily bonus
+- Booster dan power-ups
 
-Match-Mania is designed as an approachable, enjoyable match-3 game with room for custom mechanics, themed tile sets, and level design. It prioritizes clear visuals, satisfying feedback, and incremental difficulty across levels.
+### Content
+- 6 jenis item berwarna
+- Item spesial dengan efek khusus
+- Multiple themes untuk background
+- Sound effects dan musik latar
 
-## Key Features
+## 🚀 Cara Menjalankan
 
-- Simple match-3 mechanics (swap to match 3+ tiles)
-- Special tiles and power-ups (e.g., bombs, line clears)
-- Level objectives (score targets, collect items, clear obstacles)
-- Move- or time-limited levels
-- Incremental difficulty and level progression
-- Save/load basic player progress
+### Opsi 1: Langsung Buka
+```bash
+# Buka index.html langsung di browser
+open index.html
+```
 
-## Gameplay
+### Opsi 2: Local Server
+```bash
+# Install dependencies (optional)
+npm install
 
-- Players swap two adjacent tiles (horizontally or vertically).
-- Matching three or more tiles in a row clears them and awards points.
-- Matches of 4+ produce special tiles with enhanced effects.
-- Chain reactions (cascades) can create extra points and combos.
-- Levels may require collecting specific items, reaching a target score, or clearing blockers.
+# Jalankan development server
+npm run dev
+```
 
-## Controls
+### Opsi 3: HTTP Server
+```bash
+# Menggunakan Python
+python -m http.server 8080
 
-- Desktop / Web: Click (or tap) and drag or click two tiles to swap.
-- Mobile / Touch: Tap a tile then tap an adjacent tile to swap.
-- Keyboard (optional): Arrow keys to move cursor, Enter/Space to select.
+# Atau menggunakan Node.js http-server
+npx http-server -p 8080
+```
 
-## Progression & Scoring
+Kemudian buka `http://localhost:8080` di browser.
 
-- Points are awarded per tile cleared, with multipliers for combos.
-- Stars or ratings can be given based on score thresholds.
-- Extra moves, boosters, and in-level rewards appear at milestones.
+## 🎯 Cara Bermain
 
-## Installation & Running
+1. **Swap Items**: Klik/tap item dan tukar dengan item di sebelahnya
+2. **Match 3+**: Cocokkan minimal 3 item dengan warna sama
+3. **Special Items**:
+   - Match 4: Item Garis (hapus 1 baris/kolom)
+   - Match 5-L: Item Bom (hapus area 3x3)
+   - Match 5-line: Item Pelangi (hapus semua item dengan warna tertentu)
+4. **Objectives**: Capai target skor dalam jumlah langkah yang tersedia
+5. **Boosters**: Gunakan power-up untuk membantu menyelesaikan level sulit
 
-Because Match-Mania can be implemented in multiple engines, here are generic instructions for common setups. Adapt to the engine used in your repo.
+## 📁 Struktur Project
 
-- Clone the repo:
+```
+match-mania/
+├── index.html          # Main HTML file
+├── css/
+│   └── styles.css      # Semua styling
+├── js/
+│   ├── config.js       # Konfigurasi game
+│   ├── grid.js         # Grid system
+│   ├── items.js        # Item management
+│   ├── match.js        # Match detection logic
+│   ├── particles.js    # Particle effects
+│   ├── audio.js        # Audio system
+│   ├── storage.js      # Local storage
+│   ├── levels.js       # Level data
+│   ├── game.js         # Core game logic
+│   └── main.js         # Entry point
+├── assets/
+│   ├── sounds/         # Sound effects & music
+│   └── images/         # Sprites & backgrounds
+└── README.md
+```
 
-  ```bash
-  git clone <your-repo-url>
-  cd <your-repo-folder>
-  ```
+## 🛠️ Teknologi
 
-- Web / HTML5 (if the project is a JS/HTML build):
+- **Frontend**: HTML5, CSS3, JavaScript (ES6+)
+- **Graphics**: Canvas API
+- **Storage**: LocalStorage API
+- **Audio**: Web Audio API
 
-  - Install dependencies (if it uses a JS framework):
-    ```bash
-    npm install
-    npm run dev    # or `npm start` depending on the project
-    ```
-  - Or open `index.html` in a browser for a static build.
+## 📱 Platform Support
 
-- Unity (if built in Unity):
+- ✅ Desktop (Chrome, Firefox, Safari, Edge)
+- ✅ Mobile (iOS Safari, Chrome Android)
+- ✅ Tablet
+- ✅ Progressive Web App ready
 
-  - Open the project folder in the Unity Editor.
-  - Press the Play button to run the game in the Editor.
-  - For builds: `File > Build Settings` and choose target platform.
+## 🎨 Fitur Aksesibilitas
 
-- Godot / Other engines: Open the project in the engine editor and run/play.
+- Mode buta warna
+- UI intuitif dengan feedback visual
+- Tutorial interaktif
+- Kontrol touch dan mouse
 
-If you tell me which engine or framework you are using, I can write precise install/run commands.
+## 🔧 Pengembangan Selanjutnya
 
-## Development
+- [ ] Multiplayer mode
+- [ ] Event musiman
+- [ ] Leaderboard online
+- [ ] Integrasi ads (AdMob)
+- [ ] In-app purchase
+- [ ] Cloud save
+- [ ] Mode edukasi
 
-- Project structure: Keep core game logic, level data, and UI separated for maintainability.
-- Add unit tests for game-logic functions (matching, scoring, level validation).
-- Keep art and audio in a dedicated `assets/` folder and note licensing per file.
+## 📄 License
 
-## Assets & License
+MIT License - Feel free to use and modify!
 
-- Replace placeholder art and audio with properly licensed assets.
-- Document the source and license for each third-party asset used.
+## 👨‍💻 Developer
 
-## Contributing
-
-- Fork the repository and open a pull request for features or fixes.
-- Keep PRs small and focused; include screenshots or recordings for UI changes.
-- Follow code style and add tests where applicable.
-
-## Roadmap (Ideas)
-
-- More power-up types and combinations
-- Level editor for rapid level creation
-- Social features: leaderboards, friend challenges
-- Events, seasonal themes, and daily rewards
-
-## Contact
-
-If you want changes to the README (tone, length, or technical detail), tell me which engine or tech stack you're using (Unity, Godot, Phaser, HTML5, Flutter, etc.) and I will tailor the instructions.
+Created by Hasan
 
 ---
 
-File: `README.md` created by project maintainer.
+**Selamat Bermain! 🎉**

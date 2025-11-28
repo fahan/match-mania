@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Match Mania - Match-3 Puzzle Game</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div id="game-container">
+        <!-- Main Menu -->
+        <div id="main-menu" class="screen active">
+            <h1 class="game-title">🎮 Match Mania</h1>
+            <button class="btn-primary" onclick="game.startGame()">Mulai Bermain</button>
+            <button class="btn-secondary" onclick="game.showLevels()">Pilih Level</button>
+            <button class="btn-secondary" onclick="game.showSettings()">Pengaturan</button>
+            <div class="daily-bonus">
+                <p>🎁 Bonus Harian: <span id="daily-coins">0</span> Koin</p>
+            </div>
+        </div>
+
+        <!-- Level Select -->
+        <div id="level-select" class="screen">
+            <h2>Pilih Level</h2>
+            <div id="level-grid" class="level-grid"></div>
+            <button class="btn-back" onclick="game.showMenu()">Kembali</button>
+        </div>
+
+        <!-- Game Screen -->
+        <div id="game-screen" class="screen">
+            <!-- HUD -->
+            <div id="hud">
+                <div class="hud-item">
+                    <span class="hud-label">Level</span>
+                    <span id="current-level" class="hud-value">1</span>
+                </div>
+                <div class="hud-item">
+                    <span class="hud-label">Skor</span>
+                    <span id="score" class="hud-value">0</span>
+                </div>
+                <div class="hud-item">
+                    <span class="hud-label">Target</span>
+                    <span id="target-score" class="hud-value">1000</span>
+                </div>
+                <div class="hud-item">
+                    <span class="hud-label">Langkah</span>
+                    <span id="moves" class="hud-value">20</span>
+                </div>
+            </div>
+
+            <!-- Canvas Container -->
+            <div id="canvas-container">
+                <canvas id="game-canvas"></canvas>
+            </div>
+
+            <!-- Boosters -->
+            <div id="boosters">
+                <button class="booster" onclick="game.activateBooster('hammer')" title="Hammer - Hancurkan 1 item">
+                    🔨 <span id="hammer-count">3</span>
+                </button>
+                <button class="booster" onclick="game.activateBooster('shuffle')" title="Shuffle - Acak papan">
+                    🔄 <span id="shuffle-count">2</span>
+                </button>
+                <button class="booster" onclick="game.activateBooster('bomb')" title="Bomb - Ledakkan area 3x3">
+                    💣 <span id="bomb-count">2</span>
+                </button>
+            </div>
+
+            <button class="btn-pause" onclick="game.pauseGame()">⏸ Pause</button>
+        </div>
+
+        <!-- Victory Screen -->
+        <div id="victory-screen" class="screen overlay">
+            <div class="modal">
+                <h2>🎉 Level Selesai!</h2>
+                <div id="stars" class="stars"></div>
+                <p>Skor: <span id="final-score">0</span></p>
+                <p>Bonus: <span id="bonus-score">0</span></p>
+                <button class="btn-primary" onclick="game.nextLevel()">Level Berikutnya</button>
+                <button class="btn-secondary" onclick="game.replayLevel()">Main Lagi</button>
+                <button class="btn-back" onclick="game.showMenu()">Menu Utama</button>
+            </div>
+        </div>
+
+        <!-- Defeat Screen -->
+        <div id="defeat-screen" class="screen overlay">
+            <div class="modal">
+                <h2>😢 Level Gagal</h2>
+                <p>Skor: <span id="defeat-score">0</span></p>
+                <p>Target: <span id="defeat-target">0</span></p>
+                <button class="btn-primary" onclick="game.replayLevel()">Coba Lagi</button>
+                <button class="btn-secondary" onclick="game.watchAd()">Tonton Iklan (+5 Langkah)</button>
+                <button class="btn-back" onclick="game.showMenu()">Menu Utama</button>
+            </div>
+        </div>
+
+        <!-- Pause Screen -->
+        <div id="pause-screen" class="screen overlay">
+            <div class="modal">
+                <h2>⏸ Pause</h2>
+                <button class="btn-primary" onclick="game.resumeGame()">Lanjutkan</button>
+                <button class="btn-secondary" onclick="game.restartLevel()">Restart</button>
+                <button class="btn-back" onclick="game.quitToMenu()">Keluar</button>
+            </div>
+        </div>
+
+        <!-- Settings Screen -->
+        <div id="settings-screen" class="screen overlay">
+            <div class="modal">
+                <h2>⚙️ Pengaturan</h2>
+                <div class="setting-item">
+                    <label>Musik</label>
+                    <input type="checkbox" id="music-toggle" checked onchange="game.toggleMusic()">
+                </div>
+                <div class="setting-item">
+                    <label>Efek Suara</label>
+                    <input type="checkbox" id="sfx-toggle" checked onchange="game.toggleSFX()">
+                </div>
+                <div class="setting-item">
+                    <label>Mode Buta Warna</label>
+                    <input type="checkbox" id="colorblind-toggle" onchange="game.toggleColorblind()">
+                </div>
+                <div class="setting-item">
+                    <label>Bahasa</label>
+                    <select id="language-select" onchange="game.changeLanguage()">
+                        <option value="id">Indonesia</option>
+                        <option value="en">English</option>
+                    </select>
+                </div>
+                <button class="btn-back" onclick="game.closeSettings()">Tutup</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/config.js"></script>
+    <script src="js/grid.js"></script>
+    <script src="js/items.js"></script>
+    <script src="js/match.js"></script>
+    <script src="js/particles.js"></script>
+    <script src="js/audio.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/levels.js"></script>
+    <script src="js/game.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
